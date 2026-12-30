@@ -27,7 +27,7 @@ Para mudar o IP ou voltar a procurar aparelhos na conta, usa **Reconfigurar** na
 
 ### Instalação por repositório personalizado
 
-Quando o projeto estiver publicado num repositório público no GitHub, podes usar o URL desse repositório no Marketplace ou no HACS, na categoria **Integração**. Instala a Candy Home pelo gestor, reinicia e segue os passos a partir do ponto 2. Escolhe um único método de instalação. [Estrutura do repositório](https://contributors.home-assistant.io/marketplace/reference/repository-structure/).
+Usa `https://github.com/nelsonamen/Candy-Home` no Marketplace ou no HACS, na categoria **Integração**. Instala a Candy Home pelo gestor, reinicia e segue os passos a partir do ponto 2. Escolhe um único método de instalação. [Estrutura do repositório](https://contributors.home-assistant.io/marketplace/reference/repository-structure/).
 
 ## Ler os sensores
 

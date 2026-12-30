@@ -12,15 +12,20 @@ permissions:
 
 jobs:
   tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        core: ["2026.12.4", "2027.1.0b0"]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
           cache: pip
           cache-dependency-path: requirements-dev.txt
+      - run: sed -i "s/^homeassistant==.*/homeassistant==${{ matrix.core }}/" requirements-dev.txt
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pip check
       - run: python -m ruff check .
@@ -31,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: home-assistant/actions/hassfest@master
 
   hacs:
@@ -39,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: hacs/action@main
         with:
           category: integration

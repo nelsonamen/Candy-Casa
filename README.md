@@ -27,7 +27,7 @@ Use **Reconfigure** on the appropriate connection to change the washer IP or dis
 
 ### Custom repository installation
 
-Once the project has a public GitHub repository, use the repository URL in the Marketplace or HACS under **Integration**. Install Candy Home with the manager, restart and continue from step 2. Choose a single installation method. See [repository structure](https://contributors.home-assistant.io/marketplace/reference/repository-structure/).
+Use `https://github.com/nelsonamen/Candy-Home` in the Marketplace or HACS under **Integration**. Install Candy Home with the manager, restart and continue from step 2. Choose a single installation method. See [repository structure](https://contributors.home-assistant.io/marketplace/reference/repository-structure/).
 
 ## Read the sensors
 
