@@ -1,0 +1,19 @@
+{
+  "domain": "candy_home",
+  "name": "Candy Home",
+  "categories": ["appliances_cleaning"],
+  "codeowners": [
+    "@nelsonamen"
+  ],
+  "config_flow": true,
+  "connectivity": ["cloud", "network"],
+  "documentation": "https://github.com/nelsonamen/Candy-Home#readme",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/nelsonamen/Candy-Home/issues",
+  "loggers": ["pyhon"],
+  "requirements": [
+    "pyhon-revived==0.22.0"
+  ],
+  "version": "0.1.0"
+}

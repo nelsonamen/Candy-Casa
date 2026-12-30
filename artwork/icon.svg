@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Candy Home</title>
+  <defs>
+    <linearGradient id="depth" x2="0.8" y2="1">
+      <stop stop-color="#113a58"/>
+      <stop offset="1" stop-color="#0b1c34"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0.22" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#59f6cf"/>
+      <stop offset="1" stop-color="#22bbf4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="119" fill="url(#depth)"/>
+  <path d="M365 139a160 160 0 1 0 16 217" fill="none" stroke="#f1fbff"
+        stroke-width="46" stroke-linecap="round"/>
+  <path d="M159 250c75-56 101 58 194-4a97 97 0 1 1-194 4z" fill="url(#water)"/>
+  <circle cx="414" cy="226" r="26" fill="#59f6cf"/>
+  <circle cx="231" cy="186" r="21" fill="#59f6cf"/>
+</svg>

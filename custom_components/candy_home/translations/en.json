@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Candy Home",
+        "description": "Add one connection at a time. Return to this menu to add the other appliances.",
+        "menu_options": {
+          "simplyfi": "Washing machine · Local Simply-Fi",
+          "hon": "Tumble dryer and dishwasher · hOn account"
+        }
+      },
+      "simplyfi": {
+        "title": "Washing machine",
+        "description": "Connect your washer to your home network. Enter your local pairing key or choose to reuse it. When reconfiguring, leave it empty to keep the current key.",
+        "data": {
+          "name": "Appliance name",
+          "ip_address": "Local IPv4 address",
+          "password": "16-character local key",
+          "reuse_key": "Reuse the key from Candy Simply-Fi for this IP"
+        },
+        "data_description": {
+          "reuse_key": "If authorised, Candy Home copies only the local key from the entry with this same IP. The existing configuration is left unchanged."
+        }
+      },
+      "hon": {
+        "title": "hOn account",
+        "description": "This option requires Internet. Candy Home finds the dryers and dishwashers on your account and reads cycle status only.",
+        "data": {
+          "email": "hOn email",
+          "password": "hOn password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No response. Check the connection and try again.",
+      "invalid_auth": "Could not sign into hOn. Check the account details.",
+      "invalid_ip": "Enter a private IPv4 address without a scheme or port.",
+      "invalid_key": "Enter the appliance’s 16-character local key.",
+      "missing_name": "Enter an appliance name.",
+      "choose_key": "Choose only one method to supply the key.",
+      "missing_key": "No unique compatible entry with a key was found at this IP.",
+      "invalid_response": "Unsupported response. Check the key and the Simply-Fi model.",
+      "rate_limited": "hOn has limited requests. Wait five minutes.",
+      "wrong_account": "Use the hOn account configured for this connection.",
+      "no_devices": "No compatible dryers or dishwashers were found on this account."
+    },
+    "abort": {
+      "already_configured": "This connection is already configured.",
+      "reconfigure_successful": "Configuration updated.",
+      "reauth_successful": "Authentication restored."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cycle_state": {
+        "name": "State",
+        "state": {
+          "off": "Off",
+          "ready": "Ready",
+          "running": "Running",
+          "paused": "Paused",
+          "finished": "Finished",
+          "error": "Error"
+        },
+        "state_attributes": {
+          "stale": {
+            "name": "Stale reading"
+          }
+        }
+      },
+      "progress": {
+        "name": "Progress",
+        "state_attributes": {
+          "remaining_minutes": {
+            "name": "Minutes remaining"
+          },
+          "estimated_end": {
+            "name": "Estimated end"
+          },
+          "stale": {
+            "name": "Stale reading"
+          }
+        }
+      }
+    }
+  }
+}

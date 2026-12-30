@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Candy Home",
+        "description": "Adiciona uma ligação de cada vez. Podes voltar a este menu para ligar as restantes máquinas.",
+        "menu_options": {
+          "simplyfi": "Máquina de lavar roupa · Simply-Fi local",
+          "hon": "Secadora e máquina da loiça · Conta hOn"
+        }
+      },
+      "simplyfi": {
+        "title": "Máquina de lavar roupa",
+        "description": "Liga a máquina à rede de casa. Introduz a chave de emparelhamento local ou escolhe a opção de reutilização. Ao reconfigurar, deixa o campo vazio para manter a chave.",
+        "data": {
+          "name": "Nome da máquina",
+          "ip_address": "Endereço IPv4 local",
+          "password": "Chave local de 16 caracteres",
+          "reuse_key": "Reutilizar a chave da integração Candy Simply-Fi para este IP"
+        },
+        "data_description": {
+          "reuse_key": "Se autorizares, a Candy Home copia apenas a chave local da entrada com o mesmo IP. A configuração anterior mantém-se intacta."
+        }
+      },
+      "hon": {
+        "title": "Conta hOn",
+        "description": "Esta opção requer Internet. A Candy Home identifica as secadoras e máquinas de lavar loiça da conta e só consulta o estado dos ciclos.",
+        "data": {
+          "email": "E-mail da conta hOn",
+          "password": "Palavra-passe da conta hOn"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Sem resposta. Confirma a ligação e tenta novamente.",
+      "invalid_auth": "Não foi possível iniciar sessão no hOn. Confirma os dados da conta.",
+      "invalid_ip": "Indica um endereço IPv4 privado, sem http nem porta.",
+      "invalid_key": "Usa a chave local de 16 caracteres da máquina.",
+      "missing_name": "Indica um nome para a máquina.",
+      "choose_key": "Escolhe apenas uma forma de fornecer a chave.",
+      "missing_key": "Não foi encontrada uma única entrada compatível com chave para este IP.",
+      "invalid_response": "Resposta incompatível. Confirma a chave e o modelo Simply-Fi.",
+      "rate_limited": "O serviço hOn pediu uma pausa. Aguarda cinco minutos.",
+      "wrong_account": "Usa a conta hOn configurada nesta ligação.",
+      "no_devices": "Não há secadoras ou máquinas de lavar loiça compatíveis nesta conta."
+    },
+    "abort": {
+      "already_configured": "Esta ligação já está configurada.",
+      "reconfigure_successful": "Configuração atualizada.",
+      "reauth_successful": "Sessão iniciada com sucesso."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cycle_state": {
+        "name": "Estado",
+        "state": {
+          "off": "Desligada",
+          "ready": "Pronta",
+          "running": "A trabalhar",
+          "paused": "Em pausa",
+          "finished": "Terminada",
+          "error": "Erro"
+        },
+        "state_attributes": {
+          "stale": {
+            "name": "Leitura desatualizada"
+          }
+        }
+      },
+      "progress": {
+        "name": "Progresso",
+        "state_attributes": {
+          "remaining_minutes": {
+            "name": "Minutos restantes"
+          },
+          "estimated_end": {
+            "name": "Fim previsto"
+          },
+          "stale": {
+            "name": "Leitura desatualizada"
+          }
+        }
+      }
+    }
+  }
+}
