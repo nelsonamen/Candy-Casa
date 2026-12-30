@@ -194,10 +194,11 @@ async def test_restart_mid_cycle_and_after_completion(home, monkeypatch):
     assert home.states.get("sensor.washer_progress").state == "0"
 
 
-async def test_powered_down_washer_is_quiet(home, monkeypatch, caplog):
+@pytest.mark.parametrize("initial", ["off", "ready"])
+async def test_idle_washer_is_quiet(home, monkeypatch, caplog, initial):
     clock = SimpleNamespace(now=10000.0)
     monkeypatch.setattr(coordinator, "time", lambda: clock.now)
-    reader = AsyncMock(return_value=Reading("off"))
+    reader = AsyncMock(return_value=Reading(initial))
     monkeypatch.setattr(Washer, "read", reader)
     frm = await setup_form(home, "simplyfi")
     result = await home.config_entries.flow.async_configure(frm["flow_id"], LOCAL)
@@ -209,12 +210,16 @@ async def test_powered_down_washer_is_quiet(home, monkeypatch, caplog):
             clock.now = 10000 + delta
             await device.async_refresh()
     assert not any("No valid status" in r.message for r in caplog.records)
-    assert home.states.get("sensor.washer_state").state == "unavailable"
-    assert device.update_interval.total_seconds() == 300
+    assert home.states.get("sensor.washer_state").state == initial
+    assert home.states.get("sensor.washer_progress").state == "0"
+    for entity in ("sensor.washer_state", "sensor.washer_progress"):
+        assert home.states.get(entity).attributes["stale"] is True
+    assert device.update_interval.total_seconds() == 60
     reader.side_effect = None
     reader.return_value = Reading("ready", 3600)
     await device.async_refresh()
     assert home.states.get("sensor.washer_state").state == "ready"
+    assert home.states.get("sensor.washer_state").attributes["stale"] is False
     assert device.update_interval.total_seconds() == 30
 
 

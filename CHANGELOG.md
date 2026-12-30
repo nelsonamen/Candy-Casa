@@ -1,5 +1,11 @@
 # Candy Casa
 
+## 0.1.1
+
+Se a Simply-Fi deixar de responder em repouso, conserva a última leitura (`off` ou `ready`) com `stale` a verdadeiro até voltar a responder. Tenta novamente a cada minuto.
+
+If the idle Simply-Fi washer stops responding, its last reading (`off` or `ready`) remains visible with `stale` set to true until contact resumes. It retries every minute.
+
 ## 0.1.0 · Versão de teste / Test build
 
 ### Português (Portugal)

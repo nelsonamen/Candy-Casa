@@ -6,7 +6,7 @@
 
 Integração independente para acompanhar ciclos no Home Assistant. Cada máquina tem **Estado** e **Progresso**. As leituras vêm das próprias máquinas ou da conta hOn. A integração não usa medidores de consumo, não controla os aparelhos e não expõe o programa.
 
-**0.1.0 · Versão de teste** para Home Assistant 2026.12 ou posterior. Testada com o Core 2026.12.4 em ambiente isolado e respostas simuladas. Falta confirmar a compatibilidade num ciclo real de cada modelo.
+**0.1.1 · Versão de teste** para Home Assistant 2026.12 ou posterior. Testada com o Core 2026.12.4 em ambiente isolado e respostas simuladas. Falta confirmar a compatibilidade num ciclo real de cada modelo.
 
 | Máquina | Ligação | Consultas em funcionamento normal |
 | --- | --- | --- |
@@ -49,7 +49,8 @@ Um reinício breve pode recuperar um ciclo ativo guardado há menos de dez minut
 ## Falhas e avisos
 
 - Durante uma falha breve, os dois sensores conservam a última leitura disponível com `stale` a verdadeiro. A hora de conclusão fica em branco. Sem leitura anterior, os sensores ficam indisponíveis.
-- Se a falha durar três minutos, os sensores ficam indisponíveis na próxima tentativa falhada. O intervalo entre tentativas aumenta até cinco minutos. Quando uma máquina local inativa deixa de responder, o componente aguarda sem emitir avisos. Durante um ciclo, regista um único aviso próprio por interrupção prolongada.
+- Se a Simply-Fi deixar de responder em repouso, conserva a última leitura (`off` ou `ready`) com `stale` a verdadeiro até voltar a responder. Tenta novamente a cada minuto.
+- Nos restantes casos, se a falha durar três minutos, os sensores ficam indisponíveis na próxima tentativa falhada. O intervalo entre tentativas aumenta até cinco minutos. Quando uma máquina local inativa deixa de responder, o componente aguarda sem emitir avisos. Durante um ciclo, regista um único aviso próprio por interrupção prolongada.
 - A recuperação da comunicação é automática. A ausência de resposta nunca confirma o fim de um ciclo.
 - A Candy Casa não altera as automações atuais. As integrações antigas continuam a fazer as suas consultas e podem gerar os seus próprios avisos enquanto estiverem ativas.
 

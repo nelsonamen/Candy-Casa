@@ -72,6 +72,9 @@ class CycleCoordinator(DataUpdateCoordinator[View]):
             minimum = CLOUD_INTERVAL if self.cloud else (60 if idle else 1)
             now = time()
             wait, expired, warn = self.retry.failure(now, minimum)
+            if idle and self.cycle.last_state in ("off", "ready"):
+                self.update_interval = timedelta(seconds=60)
+                return self.cycle.view(stale=True)
             self.update_interval = timedelta(seconds=wait)
             if warn and not idle:
                 _LOGGER.warning("No valid status for %s for three minutes. Retrying", self.name)
