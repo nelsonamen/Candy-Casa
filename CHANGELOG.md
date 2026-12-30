@@ -1,4 +1,4 @@
-# Candy Home
+# Candy Casa
 
 ## 0.1.0 · Versão de teste / Test build
 

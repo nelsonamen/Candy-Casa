@@ -1,4 +1,4 @@
-"""Candy Home. One integration, isolated local and hOn connections."""
+"""Candy Casa. One integration, isolated local and hOn connections."""
 
 from functools import partial
 

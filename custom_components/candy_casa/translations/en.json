@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Candy Home",
+        "title": "Candy Casa",
         "description": "Add one connection at a time. Return to this menu to add the other appliances.",
         "menu_options": {
           "simplyfi": "Washing machine · Local Simply-Fi",
@@ -19,12 +19,12 @@
           "reuse_key": "Reuse the key from Candy Simply-Fi for this IP"
         },
         "data_description": {
-          "reuse_key": "If authorised, Candy Home copies only the local key from the entry with this same IP. The existing configuration is left unchanged."
+          "reuse_key": "If authorised, Candy Casa copies only the local key from the entry with this same IP. The existing configuration is left unchanged."
         }
       },
       "hon": {
         "title": "hOn account",
-        "description": "This option requires Internet. Candy Home finds the dryers and dishwashers on your account and reads cycle status only.",
+        "description": "This option requires Internet. Candy Casa finds the dryers and dishwashers on your account and reads cycle status only.",
         "data": {
           "email": "hOn email",
           "password": "hOn password"

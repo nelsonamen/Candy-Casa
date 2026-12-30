@@ -1,6 +1,6 @@
-<img alt="" src="custom_components/candy_home/brand/icon.png" width="72" align="right">
+<img alt="" src="custom_components/candy_casa/brand/icon.png" width="72" align="right">
 
-# Candy Home
+# Candy Casa
 
 [English](README.md) · **Português (Portugal)** · [Alterações](CHANGELOG.md)
 
@@ -18,16 +18,16 @@ Podes configurar só a máquina da roupa. Depois de instalada a integração e a
 
 ## Começar
 
-1. Extrai o projeto. Para uma instalação manual, copia apenas a pasta `custom_components/candy_home` para `/config/custom_components/candy_home` no Home Assistant. Confirma que o ficheiro `manifest.json` fica diretamente nessa pasta.
-2. Reinicia o Home Assistant. Abre **Definições → Dispositivos e serviços → Adicionar integração → Candy Home**.
+1. Extrai o projeto. Para uma instalação manual, copia apenas a pasta `custom_components/candy_casa` para `/config/custom_components/candy_casa` no Home Assistant. Confirma que o ficheiro `manifest.json` fica diretamente nessa pasta.
+2. Reinicia o Home Assistant. Abre **Definições → Dispositivos e serviços → Adicionar integração → Candy Casa**.
 3. Escolhe **Máquina de lavar roupa · Simply-Fi local** com a máquina ligada e acessível pela rede de casa. Introduz o IP privado e a chave local de 16 caracteres. Se já tiveres uma entrada Candy Simply-Fi compatível, podes deixar a chave em branco e assinalar a opção de reutilizar. A cópia só é feita com essa autorização e uma única entrada compatível com o mesmo IP.
-4. Adiciona **Candy Home** outra vez e seleciona **Secadora e máquina da loiça · Conta hOn**. Introduz as credenciais diretamente no Home Assistant. A integração descobre as máquinas TD e DW dessa conta. Uma máquina de cada tipo, mais a máquina local, dão **três dispositivos e seis sensores**.
+4. Adiciona **Candy Casa** outra vez e seleciona **Secadora e máquina da loiça · Conta hOn**. Introduz as credenciais diretamente no Home Assistant. A integração descobre as máquinas TD e DW dessa conta. Uma máquina de cada tipo, mais a máquina local, dão **três dispositivos e seis sensores**.
 
 Para mudar o IP ou voltar a procurar aparelhos na conta, usa **Reconfigurar** na ligação correspondente. Os dados de acesso ficam nas entradas de configuração do Home Assistant. Mantém as cópias de segurança privadas e guarda as credenciais fora do projeto.
 
 ### Instalação por repositório personalizado
 
-Usa `https://github.com/nelsonamen/Candy-Home` no Marketplace ou no HACS, na categoria **Integração**. Instala a Candy Home pelo gestor, reinicia e segue os passos a partir do ponto 2. Escolhe um único método de instalação. [Estrutura do repositório](https://contributors.home-assistant.io/marketplace/reference/repository-structure/).
+Usa `https://github.com/nelsonamen/Candy-Casa` no Marketplace ou no HACS, na categoria **Integração**. Instala a Candy Casa pelo gestor, reinicia e segue os passos a partir do ponto 2. Escolhe um único método de instalação. [Estrutura do repositório](https://contributors.home-assistant.io/marketplace/reference/repository-structure/).
 
 ## Ler os sensores
 
@@ -51,14 +51,14 @@ Um reinício breve pode recuperar um ciclo ativo guardado há menos de dez minut
 - Durante uma falha breve, os dois sensores conservam a última leitura disponível com `stale` a verdadeiro. A hora de conclusão fica em branco. Sem leitura anterior, os sensores ficam indisponíveis.
 - Se a falha durar três minutos, os sensores ficam indisponíveis na próxima tentativa falhada. O intervalo entre tentativas aumenta até cinco minutos. Quando uma máquina local inativa deixa de responder, o componente aguarda sem emitir avisos. Durante um ciclo, regista um único aviso próprio por interrupção prolongada.
 - A recuperação da comunicação é automática. A ausência de resposta nunca confirma o fim de um ciclo.
-- A Candy Home não altera as automações atuais. As integrações antigas continuam a fazer as suas consultas e podem gerar os seus próprios avisos enquanto estiverem ativas.
+- A Candy Casa não altera as automações atuais. As integrações antigas continuam a fazer as suas consultas e podem gerar os seus próprios avisos enquanto estiverem ativas.
 
 ## Confirmar antes de substituir sensores
 
 1. Mantém os avisos atuais durante o teste. Compara o estado com o painel de cada máquina antes de começar e durante um ciclo completo.
 2. Confirma que a duração selecionada não inicia a contagem, que uma pausa mantém a percentagem e que o fim dá `finished` e 100%. Alguns aparelhos podem desligar-se antes de comunicarem o fim. Nesse caso, não há confirmação.
 3. Para um aviso de conclusão, usa a mudança de `running` ou `paused` para `finished`. Ignora leituras com `stale` a verdadeiro. Os nomes das entidades dependem do idioma e dos nomes dos dispositivos.
-4. Revê os painéis, modelos e avisos que ainda usam as entidades anteriores antes de desativar qualquer integração. Para voltar atrás durante o teste, desativa apenas as entradas da Candy Home.
+4. Revê os painéis, modelos e avisos que ainda usam as entidades anteriores antes de desativar qualquer integração. Para voltar atrás durante o teste, desativa apenas as entradas da Candy Casa.
 
 ## Desenvolver
 

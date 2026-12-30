@@ -25,7 +25,7 @@ from .sources import (
 SECRET = selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD))
 
 
-class CandyHomeFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class CandyCasaFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
     _editing: config_entries.ConfigEntry | None = None
 

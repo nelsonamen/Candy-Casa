@@ -1,6 +1,6 @@
-"""Shared identifiers for Candy Home."""
+"""Shared identifiers for Candy Casa."""
 
-DOMAIN = "candy_home"
+DOMAIN = "candy_casa"
 LOCAL = "simplyfi"
 CLOUD = "hon"
 GRACE_SECONDS = 180

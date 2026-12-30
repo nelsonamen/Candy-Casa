@@ -15,10 +15,10 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import translation
 from homeassistant.setup import async_setup_component
 
-from custom_components.candy_home import coordinator
-from custom_components.candy_home.const import DOMAIN
-from custom_components.candy_home.cycle import Reading
-from custom_components.candy_home.sources import (
+from custom_components.candy_casa import coordinator
+from custom_components.candy_casa.const import DOMAIN
+from custom_components.candy_casa.cycle import Reading
+from custom_components.candy_casa.sources import (
     Appliance,
     CredentialsRejected,
     HonAccount,
@@ -288,7 +288,7 @@ async def test_hon_auth_and_languages(home, monkeypatch):
     home.config_entries.flow.async_abort(form["flow_id"])
     for locale, word in [("pt", "A trabalhar"), ("en", "Running")]:
         strings = await translation.async_get_translations(home, locale, "entity", {DOMAIN})
-        assert strings["component.candy_home.entity.sensor.cycle_state.state.running"] == word
+        assert strings["component.candy_casa.entity.sensor.cycle_state.state.running"] == word
 
 
 async def test_hon_shares_session_and_recovers_independently(home, monkeypatch):
@@ -332,4 +332,4 @@ async def test_hon_shares_session_and_recovers_independently(home, monkeypatch):
     assert entry.data["mobile_id"] == original
     assert len(logins) == 2 and reads[-2:] == [logins[1], logins[1]]
     assert len(home.states.async_all("sensor")) == 4
-    assert not any(str(k).startswith("candy_home.setup.") for k in home.data)
+    assert not any(str(k).startswith("candy_casa.setup.") for k in home.data)

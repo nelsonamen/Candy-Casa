@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Candy Home",
+        "title": "Candy Casa",
         "description": "Adiciona uma ligação de cada vez. Podes voltar a este menu para ligar as restantes máquinas.",
         "menu_options": {
           "simplyfi": "Máquina de lavar roupa · Simply-Fi local",
@@ -19,12 +19,12 @@
           "reuse_key": "Reutilizar a chave da integração Candy Simply-Fi para este IP"
         },
         "data_description": {
-          "reuse_key": "Se autorizares, a Candy Home copia apenas a chave local da entrada com o mesmo IP. A configuração anterior mantém-se intacta."
+          "reuse_key": "Se autorizares, a Candy Casa copia apenas a chave local da entrada com o mesmo IP. A configuração anterior mantém-se intacta."
         }
       },
       "hon": {
         "title": "Conta hOn",
-        "description": "Esta opção requer Internet. A Candy Home identifica as secadoras e máquinas de lavar loiça da conta e só consulta o estado dos ciclos.",
+        "description": "Esta opção requer Internet. A Candy Casa identifica as secadoras e máquinas de lavar loiça da conta e só consulta o estado dos ciclos.",
         "data": {
           "email": "E-mail da conta hOn",
           "password": "Palavra-passe da conta hOn"

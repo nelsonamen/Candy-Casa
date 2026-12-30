@@ -1,10 +1,10 @@
-<img alt="" src="custom_components/candy_home/brand/icon.png" width="72" align="right">
+<img alt="" src="custom_components/candy_casa/brand/icon.png" width="72" align="right">
 
-# Candy Home
+# Candy Casa
 
 **English** · [Português (Portugal)](README.pt-PT.md) · [Changes](CHANGELOG.md)
 
-Follow a washer, tumble dryer and dishwasher in Home Assistant. Each appliance gets just **State** and **Progress**. Candy Home reads cycle data directly from the washer or through hOn. It has no energy meter dependency, appliance controls or program entity.
+Follow a washer, tumble dryer and dishwasher in Home Assistant. Each appliance gets just **State** and **Progress**. Candy Casa reads cycle data directly from the washer or through hOn. It has no energy meter dependency, appliance controls or program entity.
 
 **0.1.0 · Test build** for Home Assistant 2026.12 or later. Tested on isolated Core 2026.12.4 with simulated appliance and account responses. Compatibility with each physical model still needs a full cycle test.
 
@@ -18,16 +18,16 @@ The local connection can run on its own without an hOn account once the integrat
 
 ## Get started
 
-1. Extract the project. For a manual install, copy only `custom_components/candy_home` to `/config/custom_components/candy_home` on your Home Assistant system. Check that `manifest.json` is directly inside that directory.
-2. Restart Home Assistant. Open **Settings → Devices & services → Add integration → Candy Home**.
+1. Extract the project. For a manual install, copy only `custom_components/candy_casa` to `/config/custom_components/candy_casa` on your Home Assistant system. Check that `manifest.json` is directly inside that directory.
+2. Restart Home Assistant. Open **Settings → Devices & services → Add integration → Candy Casa**.
 3. Choose **Washing machine · Local Simply-Fi** while the washer is awake and reachable on the LAN. Enter its private IP and 16-character local pairing key. If a compatible Candy Simply-Fi entry already exists, you can leave the key field empty and check the reuse option. The key is copied only with your opt-in and exactly one compatible entry at the same IP.
-4. Add **Candy Home** again. Choose **Tumble dryer and dishwasher · hOn account**. Enter credentials directly in Home Assistant. The integration discovers TD and DW appliances on that account. A local washer, a dryer and a dishwasher give **three devices and six sensors**.
+4. Add **Candy Casa** again. Choose **Tumble dryer and dishwasher · hOn account**. Enter credentials directly in Home Assistant. The integration discovers TD and DW appliances on that account. A local washer, a dryer and a dishwasher give **three devices and six sensors**.
 
 Use **Reconfigure** on the appropriate connection to change the washer IP or discover new account appliances. Home Assistant stores access details in its config entries. Keep backups private and credentials outside the project.
 
 ### Custom repository installation
 
-Use `https://github.com/nelsonamen/Candy-Home` in the Marketplace or HACS under **Integration**. Install Candy Home with the manager, restart and continue from step 2. Choose a single installation method. See [repository structure](https://contributors.home-assistant.io/marketplace/reference/repository-structure/).
+Use `https://github.com/nelsonamen/Candy-Casa` in the Marketplace or HACS under **Integration**. Install Candy Casa with the manager, restart and continue from step 2. Choose a single installation method. See [repository structure](https://contributors.home-assistant.io/marketplace/reference/repository-structure/).
 
 ## Read the sensors
 
@@ -44,12 +44,12 @@ Progress divides observed running time by the sum of that time and the remaining
 
 Progress includes `remaining_minutes` and `estimated_end` attributes. The latter is a UTC timestamp calculated only from a fresh running state. A ready dryer with 150 minutes selected stays at 0% with no estimated end.
 
-A short restart can recover an active cycle from a checkpoint up to ten minutes old. Candy Home saves on activity changes and every five minutes during a cycle. A stale completion indication at startup does not trigger a new finish.
+A short restart can recover an active cycle from a checkpoint up to ten minutes old. Candy Casa saves on activity changes and every five minutes during a cycle. A stale completion indication at startup does not trigger a new finish.
 
 ## Connection losses and notifications
 
 - During a brief gap, both sensors retain their last available reading with `stale` set to true and the estimated end cleared. Without a previous reading they are unavailable.
-- Once three minutes have passed, the next failed check marks both sensors unavailable. Retry intervals grow up to five minutes. Candy Home stays quiet when an idle local appliance stops responding. During an active cycle it issues one warning per prolonged outage.
+- Once three minutes have passed, the next failed check marks both sensors unavailable. Retry intervals grow up to five minutes. Candy Casa stays quiet when an idle local appliance stops responding. During an active cycle it issues one warning per prolonged outage.
 - Polling recovers automatically. A lost connection never confirms completion.
 - Existing automations remain unchanged. Other active integrations continue polling and may still issue their own warnings.
 
@@ -58,8 +58,8 @@ A short restart can recover an active cycle from a checkpoint up to ten minutes 
 1. Keep current notifications active while comparing each appliance panel to its new state before and during a full cycle.
 2. Check that selecting a duration leaves progress at zero, pausing holds the percentage and completion produces `finished` and 100%. A machine that powers down before reporting completion may never confirm the finish.
 3. For an end-of-cycle notification, use transitions from `running` or `paused` to `finished`. Ignore readings where `stale` is true. Entity IDs depend on language and device names.
-4. Check dashboards, templates and notifications referencing old entities before disabling an existing integration. To stop the trial, disable only the Candy Home entries.
+4. Check dashboards, templates and notifications referencing old entities before disabling an existing integration. To stop the trial, disable only the Candy Casa entries.
 
 ## Development
 
-Open the folder containing `hacs.json` in VS Code. See the [development guide](DEVELOPMENT.md) for testing and future release steps. The hOn connection uses [pyhon-revived](https://github.com/mmalolepszy/pyhon-revived). Candy Home is an independent project with no affiliation to Candy or Haier.
+Open the folder containing `hacs.json` in VS Code. See the [development guide](DEVELOPMENT.md) for testing and future release steps. The hOn connection uses [pyhon-revived](https://github.com/mmalolepszy/pyhon-revived). Candy Casa is an independent project with no affiliation to Candy or Haier.

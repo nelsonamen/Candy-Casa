@@ -6,7 +6,7 @@ from importlib.metadata import version
 from pathlib import Path
 from struct import unpack
 
-from custom_components.candy_home.const import DOMAIN, STATE_OPTIONS
+from custom_components.candy_casa.const import DOMAIN, STATE_OPTIONS
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = ROOT / "custom_components" / DOMAIN

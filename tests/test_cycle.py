@@ -2,7 +2,7 @@
 
 import pytest
 
-from custom_components.candy_home.cycle import Cycle, Reading, Retry, View, local_interval
+from custom_components.candy_casa.cycle import Cycle, Reading, Retry, View, local_interval
 
 
 def test_time_is_not_a_start_signal():

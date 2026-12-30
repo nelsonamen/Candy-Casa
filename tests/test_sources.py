@@ -10,8 +10,8 @@ from aiohttp.test_utils import TestServer
 from pyhon.connection.handler.hon import HonConnectionHandler
 from pyhon.exceptions import HonInvalidCredentialsError, HonRateLimitError
 
-from custom_components.candy_home.cycle import Reading
-from custom_components.candy_home.sources import (
+from custom_components.candy_casa.cycle import Reading
+from custom_components.candy_casa.sources import (
     CredentialsRejected,
     HonAccount,
     InvalidReading,

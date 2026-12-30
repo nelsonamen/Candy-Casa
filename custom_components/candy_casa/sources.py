@@ -165,7 +165,7 @@ class Appliance:
     @property
     def device_key(self) -> str:
         compact = self.mac.lower().replace(":", "").replace("-", "")
-        return uuid5(NAMESPACE_URL, f"candy_home:{self.kind}:{compact}").hex
+        return uuid5(NAMESPACE_URL, f"candy_casa:{self.kind}:{compact}").hex
 
 
 def find_units(data: list[dict[str, Any]]) -> list[Appliance]:

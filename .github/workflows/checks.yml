@@ -1,4 +1,4 @@
-name: Candy Home checks
+name: Candy Casa checks
 
 on:
   push:
