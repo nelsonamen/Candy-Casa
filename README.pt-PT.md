@@ -4,6 +4,10 @@
 
 [English](README.md) · **Português (Portugal)** · [Alterações](CHANGELOG.md)
 
+[![Abrir Candy Casa no HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=nelsonamen&repository=Candy-Casa&category=integration) [![Adicionar Candy Casa ao Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=candy_casa)
+
+Instala o Candy Casa pelo HACS, reinicia o Home Assistant e usa o segundo botão para adicionar a integração.
+
 Integração independente para acompanhar ciclos no Home Assistant. Cada máquina tem **Estado** e **Progresso**. As leituras vêm das próprias máquinas ou da conta hOn. A integração não usa medidores de consumo, não controla os aparelhos e não expõe o programa.
 
 **0.1.4 · Versão de teste** para Home Assistant 2026.12 ou posterior. Testada com o Core 2026.12.4 em ambiente isolado e respostas simuladas. Falta confirmar a compatibilidade num ciclo real de cada modelo.
