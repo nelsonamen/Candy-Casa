@@ -216,13 +216,15 @@ async def test_idle_washer_is_quiet(home, monkeypatch, caplog, initial):
             assert state.attributes["estimated"] is estimated
             assert state.attributes["stale"] is True
             interval = 10 if state.state == "ready" else 15
+            if delta >= 180:
+                interval = 60 if delta >= 600 else 30
             assert device.update_interval.total_seconds() == interval
             assert device.cycle.last_state == initial
     assert not any("No valid status" in r.message for r in caplog.records)
     assert home.states.get("sensor.washer_progress").state == "0"
     for entity in ("sensor.washer_state", "sensor.washer_progress"):
         assert home.states.get(entity).attributes["stale"] is True
-    assert device.update_interval.total_seconds() == 15
+    assert device.update_interval.total_seconds() == 60
     reader.side_effect = None
     reader.return_value = Reading("ready", 3600)
     await device.async_refresh()
@@ -302,7 +304,7 @@ async def test_form_errors_reuse_and_local_reconfigure(home, monkeypatch):
     pair = {"name": "Washer", "ip_address": LOCAL["ip_address"]}
     for inputs, expected in [
         ({**pair, "ip_address": "127.0.0.1"}, "invalid_ip"),
-        (pair, "invalid_key"),
+        (pair, "key_or_reuse"),
         ({**pair, "ip_address": "192.168.10.202", "reuse_key": True}, "missing_key"),
         ({**LOCAL, "reuse_key": True}, "choose_key"),
     ]:
@@ -379,3 +381,58 @@ async def test_hon_shares_session_and_recovers_independently(home, monkeypatch):
     assert len(logins) == 2 and reads[-2:] == [logins[1], logins[1]]
     assert len(home.states.async_all("sensor")) == 4
     assert not any(str(k).startswith("candy_casa.setup.") for k in home.data)
+
+
+async def test_finished_standby_reconnect_and_diagnostics(home, monkeypatch):
+    from custom_components.candy_casa.diagnostics import async_get_config_entry_diagnostics
+
+    clock = SimpleNamespace(now=10000.0)
+    monkeypatch.setattr(coordinator, "time", lambda: clock.now)
+    reader = AsyncMock(return_value=Reading("running", 600))
+    monkeypatch.setattr(Washer, "read", reader)
+    form = await setup_form(home, "simplyfi")
+    flow = home.config_entries.flow
+    no_key = await flow.async_configure(form["flow_id"], {**LOCAL, "password": ""})
+    assert no_key["errors"]["password"] == "key_required"
+    reader.assert_not_awaited()
+    result = await flow.async_configure(form["flow_id"], LOCAL)
+    await home.async_block_till_done()
+    entry = result["result"]
+    device = entry.runtime_data[0]
+    clock.now += 300
+    reader.return_value = Reading("finished")
+    await device.async_refresh()
+    assert device.data.state == "finished" and device.data.percent == 100
+    reader.side_effect = Unreachable
+    for delta, delay in [(0, 60), (59, 60), (60, 15), (180, 30), (600, 60)]:
+        clock.now = 10360 + delta
+        await device.async_refresh()
+        assert device.data.stale
+        assert device.data.estimated == (delta >= 60)
+        assert device.update_interval.total_seconds() == delay
+        assert home.states.get("sensor.washer_state").state == ("finished" if delta < 60 else "off")
+        assert home.states.get("sensor.washer_progress").state == ("100" if delta < 60 else "0")
+
+    before = reader.await_count
+    report = await async_get_config_entry_diagnostics(home, entry)
+    assert reader.await_count == before
+    assert LOCAL["password"] not in repr(report) and LOCAL["ip_address"] not in repr(report)
+    info = report["devices"][0]
+    assert info["consecutive_failures"] == 5
+    assert info["last_success_utc"] == "1970-01-01T02:51:40+00:00"
+    assert 0 <= info["estimated_next_poll_in_seconds"] <= 60
+    assert len(home.states.async_all("sensor")) == 2
+
+    reader.side_effect = None
+    for reading, expected in [
+        (Reading("finished"), "off"),
+        (Reading("ready"), "ready"),
+        (Reading("running", 300), "running"),
+        (Reading("finished"), "finished"),
+    ]:
+        clock.now += 60
+        reader.return_value = reading
+        await device.async_refresh()
+        assert device.data.state == expected
+        assert not device.data.estimated and not device.data.stale
+        assert device.retry.attempts == 0
