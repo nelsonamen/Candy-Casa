@@ -22,6 +22,7 @@ from custom_components.candy_casa.sources import (
     Appliance,
     CredentialsRejected,
     HonAccount,
+    InvalidReading,
     Unreachable,
     Washer,
 )
@@ -230,7 +231,38 @@ async def test_idle_washer_is_quiet(home, monkeypatch, caplog, initial):
     assert device.update_interval.total_seconds() == 30
 
 
-async def test_old_checkpoint_stays_unavailable_until_live_reply(home, monkeypatch):
+async def test_offline_start_without_cycle(home, monkeypatch):
+    reader = AsyncMock(return_value=Reading("ready"))
+    monkeypatch.setattr(Washer, "read", reader)
+    frm = await setup_form(home, "simplyfi")
+    result = await home.config_entries.flow.async_configure(frm["flow_id"], LOCAL)
+    await home.async_block_till_done()
+    entry = result["result"]
+    reader.side_effect = Unreachable
+    assert await home.config_entries.async_reload(entry.entry_id)
+    await home.async_block_till_done()
+    device = entry.runtime_data[0]
+    state = home.states.get("sensor.washer_state")
+    assert state.state == "off"
+    assert state.attributes["estimated"] is True
+    assert state.attributes["stale"] is True
+    assert home.states.get("sensor.washer_progress").state == "0"
+    assert device.update_interval.total_seconds() == 60
+    assert device.cycle.last_state is None
+    reader.side_effect = InvalidReading
+    await device.async_refresh()
+    assert home.states.get("sensor.washer_state").state == "unavailable"
+    reader.side_effect = None
+    reader.return_value = Reading("running", 600)
+    await device.async_refresh()
+    state = home.states.get("sensor.washer_state")
+    assert state.state == "running"
+    assert state.attributes["estimated"] is False
+    assert state.attributes["stale"] is False
+
+
+@pytest.mark.parametrize("gap", [240, 720])
+async def test_old_checkpoint_stays_unavailable_until_live_reply(home, monkeypatch, gap):
     clock = SimpleNamespace(now=10000.0)
     monkeypatch.setattr(coordinator, "time", lambda: clock.now)
     reader = AsyncMock(return_value=Reading("running", 600))
@@ -239,7 +271,7 @@ async def test_old_checkpoint_stays_unavailable_until_live_reply(home, monkeypat
     result = await home.config_entries.flow.async_configure(frm["flow_id"], LOCAL)
     await home.async_block_till_done()
     entry = result["result"]
-    clock.now += 240
+    clock.now += gap
     reader.side_effect = Unreachable
     assert await home.config_entries.async_reload(entry.entry_id)
     await home.async_block_till_done()
@@ -248,7 +280,8 @@ async def test_old_checkpoint_stays_unavailable_until_live_reply(home, monkeypat
     reader.return_value = Reading("running", 360)
     await entry.runtime_data[0].async_refresh()
     assert home.states.get("sensor.washer_state").state == "running"
-    assert home.states.get("sensor.washer_progress").state == "40"
+    expected = "40" if gap == 240 else "0"
+    assert home.states.get("sensor.washer_progress").state == expected
 
 
 async def test_form_errors_reuse_and_local_reconfigure(home, monkeypatch):

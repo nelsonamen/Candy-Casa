@@ -1,5 +1,11 @@
 # Candy Casa
 
+## 0.1.3
+
+Ao arrancar sem um ciclo guardado, se a Simply-Fi não responder, o Candy Casa indica Desligada e 0% com `estimated: true` no estado e `stale: true` nos dois sensores. Volta a consultar a máquina a cada minuto. Uma falha de rede também pode originar esta estimativa.
+
+When starting without a saved cycle, an unreachable Simply-Fi washer shows Off and 0% with `estimated: true` on the state and `stale: true` on both sensors. The washer is polled every minute. A network outage can also cause this estimate.
+
 ## 0.1.2
 
 Após três minutos sem resposta desde a primeira falha em `ready`, a Simply-Fi apresenta `off` com `estimated: true` e `stale: true`. Uma falha de Wi-Fi também pode causar esta indicação. A consulta repete-se a cada minuto até uma leitura válida.

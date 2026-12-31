@@ -57,9 +57,13 @@ class CycleCoordinator(DataUpdateCoordinator[View]):
         self.cycle = Cycle()
         self.store = storage(hass, key)
         self.checkpoint = 0.0
+        self.had_checkpoint = False
 
     async def _async_setup(self) -> None:
-        self.cycle = Cycle.restore(await self.store.async_load(), time())
+        saved = await self.store.async_load()
+        # Even an expired cycle snapshot makes a power-off estimate unsafe at startup.
+        self.had_checkpoint = bool(saved)
+        self.cycle = Cycle.restore(saved, time())
 
     async def _async_update_data(self) -> View:
         try:
@@ -72,6 +76,9 @@ class CycleCoordinator(DataUpdateCoordinator[View]):
             minimum = CLOUD_INTERVAL if self.cloud else (60 if idle else 1)
             now = time()
             wait, expired, warn = self.retry.failure(now, minimum)
+            if idle and self.cycle.last_state is None and not self.had_checkpoint:
+                self.update_interval = timedelta(seconds=60)
+                return View("off", 0, stale=True, estimated=True)
             if idle and self.cycle.last_state in ("off", "ready"):
                 self.update_interval = timedelta(seconds=60)
                 if expired and self.cycle.last_state == "ready":

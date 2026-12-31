@@ -6,7 +6,7 @@
 
 Integração independente para acompanhar ciclos no Home Assistant. Cada máquina tem **Estado** e **Progresso**. As leituras vêm das próprias máquinas ou da conta hOn. A integração não usa medidores de consumo, não controla os aparelhos e não expõe o programa.
 
-**0.1.2 · Versão de teste** para Home Assistant 2026.12 ou posterior. Testada com o Core 2026.12.4 em ambiente isolado e respostas simuladas. Falta confirmar a compatibilidade num ciclo real de cada modelo.
+**0.1.3 · Versão de teste** para Home Assistant 2026.12 ou posterior. Testada com o Core 2026.12.4 em ambiente isolado e respostas simuladas. Falta confirmar a compatibilidade num ciclo real de cada modelo.
 
 | Máquina | Ligação | Consultas em funcionamento normal |
 | --- | --- | --- |
@@ -48,7 +48,8 @@ Um reinício breve pode recuperar um ciclo ativo guardado há menos de dez minut
 
 ## Falhas e avisos
 
-- Durante uma falha breve, os dois sensores conservam a última leitura disponível com `stale` a verdadeiro. A hora de conclusão fica em branco. Sem leitura anterior, os sensores ficam indisponíveis.
+- Durante uma falha breve, os dois sensores conservam a última leitura disponível com `stale` a verdadeiro. A hora de conclusão fica em branco.
+- Ao arrancar sem um ciclo guardado, se a Simply-Fi não responder, o Candy Casa indica Desligada e 0% com `estimated: true` no estado e `stale: true` nos dois sensores. Volta a consultar a máquina a cada minuto. Uma falha de rede também pode originar esta estimativa.
 - Após três minutos sem resposta desde a primeira falha em `ready`, a Simply-Fi apresenta `off` com `estimated: true` e `stale: true`. Uma falha de Wi-Fi também pode causar esta indicação. A consulta repete-se a cada minuto até uma leitura válida.
 - Nos restantes casos, se a falha durar três minutos, os sensores ficam indisponíveis na próxima tentativa falhada. O intervalo entre tentativas aumenta até cinco minutos. Quando uma máquina local inativa deixa de responder, o componente aguarda sem emitir avisos. Durante um ciclo, regista um único aviso próprio por interrupção prolongada.
 - A recuperação da comunicação é automática. A ausência de resposta nunca confirma o fim de um ciclo.
