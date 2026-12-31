@@ -35,6 +35,8 @@
       "cannot_connect": "Sem resposta. Confirma a ligação e tenta novamente.",
       "invalid_auth": "Não foi possível iniciar sessão no hOn. Confirma os dados da conta.",
       "invalid_ip": "Indica um endereço IPv4 privado, sem http nem porta.",
+      "key_required": "Introduz a chave local de 16 caracteres da máquina. A palavra-passe da conta hOn não serve para esta ligação.",
+      "key_or_reuse": "Introduz a chave local ou assinala a opção de reutilizar a chave para este IP.",
       "invalid_key": "Usa a chave local de 16 caracteres da máquina.",
       "missing_name": "Indica um nome para a máquina.",
       "choose_key": "Escolhe apenas uma forma de fornecer a chave.",
