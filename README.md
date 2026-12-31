@@ -6,11 +6,11 @@
 
 Follow a washer, tumble dryer and dishwasher in Home Assistant. Each appliance gets just **State** and **Progress**. Candy Casa reads cycle data directly from the washer or through hOn. It has no energy meter dependency, appliance controls or program entity.
 
-**0.1.3 · Test build** for Home Assistant 2026.12 or later. Tested on isolated Core 2026.12.4 with simulated appliance and account responses. Compatibility with each physical model still needs a full cycle test.
+**0.1.4 · Test build** for Home Assistant 2026.12 or later. Tested on isolated Core 2026.12.4 with simulated appliance and account responses. Compatibility with each physical model still needs a full cycle test.
 
 | Appliance | Connection | Normal polling |
 | --- | --- | --- |
-| Simply-Fi washer | Local network, private IPv4 address and pairing key | 15 s running, 30 s ready or paused, 60 s otherwise |
+| Simply-Fi washer | Local network, private IPv4 address and pairing key | 10 s ready, 15 s off or running, 30 s paused, 60 s otherwise |
 | Tumble dryer, type TD | Internet via hOn | 60 s |
 | Dishwasher, type DW | Same hOn account over the Internet | 60 s |
 
@@ -49,8 +49,8 @@ A short restart can recover an active cycle from a checkpoint up to ten minutes 
 ## Connection losses and notifications
 
 - During a brief gap, both sensors retain their last available reading with `stale` set to true and the estimated end cleared.
-- When starting without a saved cycle, an unreachable Simply-Fi washer shows Off and 0% with `estimated: true` on the state and `stale: true` on both sensors. The washer is polled every minute. A network outage can also cause this estimate.
-- After three minutes without a response from the first failed poll in `ready`, the Simply-Fi washer shows `off` with `estimated: true` and `stale: true`. A Wi-Fi outage can also cause this indication. Polling continues every minute until a valid reading arrives.
+- When starting without a saved cycle, an unreachable Simply-Fi washer shows Off and 0% with `estimated: true` on the state and `stale: true` on both sensors. The washer is polled every 15 seconds. A network outage can also cause this estimate.
+- After 60 seconds without a response from the first failed poll in `ready`, the Simply-Fi washer shows `off` with `estimated: true` and `stale: true`. A Wi-Fi outage can also cause this indication. Polling continues every 15 seconds until a valid reading arrives.
 - In other cases, once three minutes have passed, the next failed check marks both sensors unavailable. Retry intervals grow up to five minutes. Candy Casa stays quiet when an idle local appliance stops responding. During an active cycle it issues one warning per prolonged outage.
 - Polling recovers automatically. A lost connection never confirms completion.
 - Existing automations remain unchanged. Other active integrations continue polling and may still issue their own warnings.

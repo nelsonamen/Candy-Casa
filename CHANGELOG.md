@@ -1,5 +1,11 @@
 # Candy Casa
 
+## 0.1.4
+
+Simply-Fi consulta a máquina a cada 10 segundos quando está pronta e a cada 15 segundos quando está desligada. Após 60 segundos sem resposta em repouso, estima que está desligada. A proteção de três minutos mantém-se durante a lavagem e a pausa.
+
+Simply-Fi polls every 10 seconds when ready and every 15 seconds when off. After 60 seconds without a response while ready, it estimates the washer is off. Running and paused cycles retain the three-minute grace period.
+
 ## 0.1.3
 
 Ao arrancar sem um ciclo guardado, se a Simply-Fi não responder, o Candy Casa indica Desligada e 0% com `estimated: true` no estado e `stale: true` nos dois sensores. Volta a consultar a máquina a cada minuto. Uma falha de rede também pode originar esta estimativa.

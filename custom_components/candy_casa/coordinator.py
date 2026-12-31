@@ -11,7 +11,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
-from .const import CLOUD_INTERVAL, DOMAIN, GRACE_SECONDS
+from .const import CLOUD_INTERVAL, DOMAIN, GRACE_SECONDS, IDLE_GRACE_SECONDS
 from .cycle import Cycle, Reading, Retry, View, local_interval
 from .sources import CredentialsRejected, InvalidReading, Unreachable
 
@@ -76,14 +76,15 @@ class CycleCoordinator(DataUpdateCoordinator[View]):
             minimum = CLOUD_INTERVAL if self.cloud else (60 if idle else 1)
             now = time()
             wait, expired, warn = self.retry.failure(now, minimum)
-            if idle and self.cycle.last_state is None and not self.had_checkpoint:
-                self.update_interval = timedelta(seconds=60)
-                return View("off", 0, stale=True, estimated=True)
-            if idle and self.cycle.last_state in ("off", "ready"):
-                self.update_interval = timedelta(seconds=60)
-                if expired and self.cycle.last_state == "ready":
-                    # Preserve the last confirmed reading for the next successful poll.
+            state = self.cycle.last_state
+            if idle and (state in ("ready", "off") or (state is None and not self.had_checkpoint)):
+                since = self.retry.since
+                timed_out = since is not None and now - since >= IDLE_GRACE_SECONDS
+                if state is None or (state == "ready" and timed_out):
+                    # Only the displayed state changes. Keep the last confirmed reading.
+                    self.update_interval = timedelta(seconds=local_interval("off"))
                     return View("off", 0, stale=True, estimated=True)
+                self.update_interval = timedelta(seconds=local_interval(state))
                 return self.cycle.view(stale=True)
             self.update_interval = timedelta(seconds=wait)
             if warn and not idle:

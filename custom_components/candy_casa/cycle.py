@@ -142,8 +142,10 @@ class Retry:
 
 
 def local_interval(state: str) -> int:
-    if state == "running":
+    if state == "ready":
+        return 10
+    if state in ("off", "running"):
         return 15
-    if state in ("ready", "paused"):
+    if state == "paused":
         return 30
     return 60

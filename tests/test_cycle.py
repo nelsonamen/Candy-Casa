@@ -99,8 +99,8 @@ def test_retry_schedule_warns_once_and_recovers():
 
 def test_intervals():
     assert [local_interval(s) for s in ("off", "ready", "running", "paused", "finished")] == [
-        60,
-        30,
+        15,
+        10,
         15,
         30,
         60,
