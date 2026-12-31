@@ -63,6 +63,9 @@
           "error": "Erro"
         },
         "state_attributes": {
+          "estimated": {
+            "name": "Estado estimado"
+          },
           "stale": {
             "name": "Leitura desatualizada"
           }

@@ -74,6 +74,9 @@ class CycleCoordinator(DataUpdateCoordinator[View]):
             wait, expired, warn = self.retry.failure(now, minimum)
             if idle and self.cycle.last_state in ("off", "ready"):
                 self.update_interval = timedelta(seconds=60)
+                if expired and self.cycle.last_state == "ready":
+                    # Preserve the last confirmed reading for the next successful poll.
+                    return View("off", 0, stale=True, estimated=True)
                 return self.cycle.view(stale=True)
             self.update_interval = timedelta(seconds=wait)
             if warn and not idle:

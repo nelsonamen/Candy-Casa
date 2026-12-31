@@ -1,5 +1,11 @@
 # Candy Casa
 
+## 0.1.2
+
+Após três minutos sem resposta desde a primeira falha em `ready`, a Simply-Fi apresenta `off` com `estimated: true` e `stale: true`. Uma falha de Wi-Fi também pode causar esta indicação. A consulta repete-se a cada minuto até uma leitura válida.
+
+After three minutes without a response from the first failed poll in `ready`, the Simply-Fi washer shows `off` with `estimated: true` and `stale: true`. A Wi-Fi outage can also cause this indication. Polling continues every minute until a valid reading arrives.
+
 ## 0.1.1
 
 Se a Simply-Fi deixar de responder em repouso, conserva a última leitura (`off` ou `ready`) com `stale` a verdadeiro até voltar a responder. Tenta novamente a cada minuto.

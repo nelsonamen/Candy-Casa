@@ -206,11 +206,17 @@ async def test_idle_washer_is_quiet(home, monkeypatch, caplog, initial):
     device = result["result"].runtime_data[0]
     reader.side_effect = Unreachable
     with caplog.at_level(logging.WARNING):
-        for delta in (0, 60, 120, 180, 420, 720):
+        for delta in (0, 60, 120, 179, 180, 420, 720):
             clock.now = 10000 + delta
             await device.async_refresh()
+            state = home.states.get("sensor.washer_state")
+            estimated = initial == "ready" and delta >= 180
+            assert state.state == ("off" if estimated else initial)
+            assert state.attributes["estimated"] is estimated
+            assert state.attributes["stale"] is True
+            assert device.update_interval.total_seconds() == 60
+            assert device.cycle.last_state == initial
     assert not any("No valid status" in r.message for r in caplog.records)
-    assert home.states.get("sensor.washer_state").state == initial
     assert home.states.get("sensor.washer_progress").state == "0"
     for entity in ("sensor.washer_state", "sensor.washer_progress"):
         assert home.states.get(entity).attributes["stale"] is True
@@ -220,6 +226,7 @@ async def test_idle_washer_is_quiet(home, monkeypatch, caplog, initial):
     await device.async_refresh()
     assert home.states.get("sensor.washer_state").state == "ready"
     assert home.states.get("sensor.washer_state").attributes["stale"] is False
+    assert home.states.get("sensor.washer_state").attributes["estimated"] is False
     assert device.update_interval.total_seconds() == 30
 
 

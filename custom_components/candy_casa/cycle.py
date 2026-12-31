@@ -20,6 +20,7 @@ class View:
     remaining: int | None = None
     finish: str | None = None
     stale: bool = False
+    estimated: bool = False
 
 
 @dataclass

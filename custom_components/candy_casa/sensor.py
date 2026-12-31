@@ -55,7 +55,8 @@ class State(CycleSensor):
 
     @property
     def extra_state_attributes(self) -> dict:
-        return {"stale": self.coordinator.data.stale}
+        view = self.coordinator.data
+        return {"stale": view.stale, "estimated": view.estimated}
 
 
 class Progress(CycleSensor):
