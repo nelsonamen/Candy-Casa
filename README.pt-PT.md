@@ -10,7 +10,7 @@ Instala o Candy Casa pelo HACS, reinicia o Home Assistant e usa o segundo botão
 
 Integração independente para acompanhar ciclos no Home Assistant. Cada máquina tem **Estado** e **Progresso**. As leituras vêm das próprias máquinas ou da conta hOn. A integração não usa medidores de consumo, não controla os aparelhos e não expõe o programa.
 
-**0.1.4 · Versão de teste** para Home Assistant 2026.12 ou posterior. Testada com o Core 2026.12.4 em ambiente isolado e respostas simuladas. Falta confirmar a compatibilidade num ciclo real de cada modelo.
+**0.1.5 · Versão de teste** para Home Assistant 2026.12 ou posterior. Testada com o Core 2026.12.4 em ambiente isolado e respostas simuladas. Falta confirmar a compatibilidade num ciclo real de cada modelo.
 
 | Máquina | Ligação | Consultas em funcionamento normal |
 | --- | --- | --- |
@@ -53,11 +53,16 @@ Um reinício breve pode recuperar um ciclo ativo guardado há menos de dez minut
 ## Falhas e avisos
 
 - Durante uma falha breve, os dois sensores conservam a última leitura disponível com `stale` a verdadeiro. A hora de conclusão fica em branco.
-- Ao arrancar sem um ciclo guardado, se a Simply-Fi não responder, o Candy Casa indica Desligada e 0% com `estimated: true` no estado e `stale: true` nos dois sensores. Volta a consultar a máquina a cada 15 segundos. Uma falha de rede também pode originar esta estimativa.
-- Após 60 segundos sem resposta desde a primeira falha em `ready`, a Simply-Fi apresenta `off` com `estimated: true` e `stale: true`. Uma falha de Wi-Fi também pode causar esta indicação. A consulta repete-se a cada 15 segundos até uma leitura válida.
+- Ao arrancar sem um ciclo guardado, se a Simply-Fi não responder, o Candy Casa indica Desligada e 0% com `estimated: true` no estado e `stale: true` nos dois sensores. Uma falha de rede também pode originar esta estimativa.
+- Após 60 segundos sem resposta desde a primeira falha em `ready`, a Simply-Fi apresenta `off` com `estimated: true` e `stale: true`. Uma falha de Wi-Fi também pode causar esta indicação.
+- Depois de uma lavagem confirmada como terminada, a Simply-Fi mantém 100% durante 60 segundos a partir da primeira falha de comunicação. Depois indica Desligada (estimativa) e 0%. Se a máquina voltar a comunicar o mesmo fim de ciclo, o aviso não se repete.
+- Sem resposta em repouso com indicação de máquina desligada, o intervalo entre tentativas passa de 15 para 30 segundos após três minutos e para 60 segundos após dez minutos. A primeira resposta válida repõe o intervalo normal.
 - Nos restantes casos, se a falha durar três minutos, os sensores ficam indisponíveis na próxima tentativa falhada. O intervalo entre tentativas aumenta até cinco minutos. Quando uma máquina local inativa deixa de responder, o componente aguarda sem emitir avisos. Durante um ciclo, regista um único aviso próprio por interrupção prolongada.
 - A recuperação da comunicação é automática. A ausência de resposta nunca confirma o fim de um ciclo.
 - A Candy Casa não altera as automações atuais. As integrações antigas continuam a fazer as suas consultas e podem gerar os seus próprios avisos enquanto estiverem ativas.
+## Diagnósticos
+
+No menu da entrada Candy Casa, escolhe **Descarregar diagnósticos**. O relatório mostra a última leitura válida desde o arranque da entrada (UTC), falhas consecutivas, estado, indicadores de estimativa e desatualização, intervalo e tempo estimado até à próxima consulta. Não inclui credenciais nem endereços IP. Não cria sensores nem contacta as máquinas.
 
 ## Confirmar antes de substituir sensores
 

@@ -1,5 +1,11 @@
 # Candy Casa
 
+## 0.1.5
+
+Depois de uma lavagem confirmada como terminada, a Simply-Fi mantém 100% durante 60 segundos a partir da primeira falha de comunicação. Depois indica Desligada (estimativa) e 0%. Se a máquina voltar a comunicar o mesmo fim de ciclo, o aviso não se repete. As consultas em repouso passam gradualmente para um minuto quando não há resposta. A configuração explica como fornecer a chave local. Os diagnósticos não criam entidades. Mantêm-se os intervalos da hOn e a proteção de três minutos em lavagem ou pausa.
+
+After confirmed completion, Simply-Fi keeps 100% for 60 seconds from the first missed reply, then shows Off (estimated) and 0%. A retained completion code on reconnection does not repeat the notification. Offline standby polling gradually slows to once per minute. Setup clarifies how to supply the local key. Diagnostics add no entities. hOn intervals and the three-minute grace period during running or paused cycles are unchanged.
+
 ## 0.1.4
 
 Simply-Fi consulta a máquina a cada 10 segundos quando está pronta e a cada 15 segundos quando está desligada. Após 60 segundos sem resposta em repouso, estima que está desligada. A proteção de três minutos mantém-se durante a lavagem e a pausa.
