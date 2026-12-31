@@ -4,6 +4,10 @@
 
 **English** · [Português (Portugal)](README.pt-PT.md) · [Changes](CHANGELOG.md)
 
+[![Open Candy Casa in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=nelsonamen&repository=Candy-Casa&category=integration) [![Add Candy Casa to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=candy_casa)
+
+Install Candy Casa through HACS, restart Home Assistant, then use the second button to add the integration.
+
 Follow a washer, tumble dryer and dishwasher in Home Assistant. Each appliance gets just **State** and **Progress**. Candy Casa reads cycle data directly from the washer or through hOn. It has no energy meter dependency, appliance controls or program entity.
 
 **0.1.4 · Test build** for Home Assistant 2026.12 or later. Tested on isolated Core 2026.12.4 with simulated appliance and account responses. Compatibility with each physical model still needs a full cycle test.
