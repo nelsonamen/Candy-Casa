@@ -35,6 +35,8 @@
       "cannot_connect": "No response. Check the connection and try again.",
       "invalid_auth": "Could not sign into hOn. Check the account details.",
       "invalid_ip": "Enter a private IPv4 address without a scheme or port.",
+      "key_required": "Enter the 16-character local appliance key. Your hOn account password cannot be used here.",
+      "key_or_reuse": "Enter your local key or select the option to reuse the key for this IP.",
       "invalid_key": "Enter the appliance’s 16-character local key.",
       "missing_name": "Enter an appliance name.",
       "choose_key": "Choose only one method to supply the key.",

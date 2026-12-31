@@ -68,8 +68,13 @@ class CandyCasaFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     secret = self._existing_key(ip)
                     if not secret:
                         errors["base"] = "missing_key"
-                elif not secret and old:
-                    secret = old["password"]
+                elif not secret:
+                    if old:
+                        secret = old["password"]
+                    elif self.hass.config_entries.async_entries("candy"):
+                        errors["password"] = "key_or_reuse"
+                    else:
+                        errors["password"] = "key_required"
                 name = user_input["name"].strip()
                 if not name:
                     errors["name"] = "missing_name"
